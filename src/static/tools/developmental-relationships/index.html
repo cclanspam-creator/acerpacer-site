@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Is Developing You? Developmental Relationships | Acerpacer Consulting</title>
+<meta name="description" content="Thirteen developmental relationships, from coaching to sponsorship to spiritual direction. Explore what each one is for, how it works for both parties, and check which ones you need now.">
+<link rel="canonical" href="https://acerpacer.com/tools/developmental-relationships/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B3A6B; --teal:#00897B; --charcoal:#2D2D2D; --offwhite:#F5F5F5;
+  --navy-tint:#EAF0F6; --teal-tint:#E0F2F0; --line:#D5DBE3; --muted:#5A6472; --white:#FFFFFF;
+  --font-head:'Montserrat',sans-serif; --font-body:'Inter',sans-serif;
+  --radius:10px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--offwhite);color:var(--charcoal);font-family:var(--font-body);font-size:16px;line-height:1.6}
+h1,h2,h3,h4{font-family:var(--font-head);color:var(--navy);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,4.5vw,2.75rem);font-weight:700}
+h2{font-size:clamp(1.4rem,3vw,1.75rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0 0 1em}
+a{color:var(--navy)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.eyebrow{font-family:var(--font-head);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;color:var(--muted)}
+header.site{background:var(--white);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+header.site .brand{font-family:var(--font-head);font-weight:700;color:var(--navy);letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;text-decoration:none}
+header.site nav a{font-size:.9rem;margin-left:20px;text-decoration:none;color:var(--charcoal)}
+header.site nav a:hover{color:var(--navy);text-decoration:underline}
+
+.hero{padding:64px 0 40px}
+.hero .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.hero .lead{grid-column:1/9}
+.hero .side{grid-column:9/13;border-left:3px solid var(--navy);padding-left:20px;color:var(--muted);font-size:.95rem}
+.hero p.big{font-size:1.15rem;max-width:44em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;font-family:var(--font-head);font-weight:600;font-size:.95rem;padding:12px 22px;border-radius:999px;text-decoration:none;border:2px solid var(--navy);color:var(--navy);background:transparent;cursor:pointer}
+.btn:hover{background:var(--navy-tint)}
+.btn.cta{background:var(--teal);border-color:var(--teal);color:var(--white)}
+.btn.cta:hover{filter:brightness(.92)}
+.btn:focus-visible,.chip:focus-visible,.node:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+section{padding:48px 0}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.map-intro{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:20px}
+.map-intro>div:first-child{grid-column:1/8}
+.map-intro>div:last-child{grid-column:8/13;font-size:.92rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border-radius:50%;background:var(--navy);display:inline-block}
+.sw.region{border-radius:40%;background:var(--navy-tint);border:1.5px dashed var(--navy)}
+.sw.ring{border-radius:3px;background:#E6E9EE;border:1px solid var(--line)}
+
+svg.map{width:100%;height:auto;display:block}
+.node{cursor:pointer;outline:none}
+.node .dot{fill:var(--navy);transition:r .15s}
+.node .lbl{fill:var(--charcoal);font-family:var(--font-body);font-size:15px}
+.node:hover .dot,.node:focus .dot{r:8}
+.node:hover .lbl,.node:focus .lbl{fill:var(--navy);font-weight:600;text-decoration:underline}
+.node .region{fill:var(--navy-tint);stroke:var(--navy);stroke-width:1.5;stroke-dasharray:6 5;transition:fill .15s}
+.node:hover .region,.node:focus .region{fill:#D6E2EF}
+.node .rlbl{fill:var(--navy);font-family:var(--font-head);font-weight:700;font-size:15px}
+.node .pill{fill:var(--white);stroke:var(--navy);stroke-width:2}
+.node:hover .pill,.node:focus .pill{fill:var(--navy-tint)}
+.node.done .dot{fill:var(--teal)}
+.axis{stroke:#9AA5B4;stroke-width:1.5}
+.axl{fill:var(--muted);font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.04em}
+.ringl{fill:var(--navy);font-family:var(--font-head);font-weight:700;font-size:13px;letter-spacing:.08em}
+.ringn{fill:var(--muted);font-family:var(--font-body);font-size:13px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:inherit;font-size:.88rem;background:var(--white);border:1px solid var(--line);color:var(--navy);padding:6px 14px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--navy);background:var(--navy-tint)}
+.chip small{color:var(--muted);font-size:.75rem;margin-left:4px}
+
+/* Detail dialog */
+dialog.detail{border:none;border-radius:14px;padding:0;width:min(860px,94vw);max-height:90vh;color:var(--charcoal);box-shadow:0 20px 60px rgba(27,58,107,.25)}
+dialog.detail::backdrop{background:rgba(27,58,107,.45)}
+.dhead{position:sticky;top:0;background:var(--navy);color:var(--white);padding:22px 28px 18px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;z-index:2}
+.dhead h2{color:var(--white);margin:0 0 4px}
+.dhead .roles{font-size:.9rem;opacity:.85}
+.dclose{background:transparent;border:1px solid rgba(255,255,255,.5);color:var(--white);border-radius:999px;width:38px;height:38px;font-size:1.2rem;cursor:pointer;flex:none}
+.dbody{padding:24px 28px 8px;overflow:auto}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.fact{background:var(--navy-tint);border-radius:8px;padding:10px 12px}
+.fact b{display:block;font-family:var(--font-head);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:2px}
+.fact span{font-size:.9rem}
+.dbody h3{margin-top:22px}
+.ill{border-left:3px solid var(--navy);background:var(--offwhite);padding:12px 16px;border-radius:0 8px 8px 0;font-style:italic}
+.dbody ul{margin:0 0 1em;padding-left:1.2em}
+.qcols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.qcols .qbox{background:var(--offwhite);border-radius:8px;padding:12px 16px}
+.qcols h4{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.qcols ul{padding-left:1.1em;margin:0}
+.qcols li{margin-bottom:6px}
+table.praxis{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 14px}
+table.praxis th{background:var(--navy);color:var(--white);font-family:var(--font-head);font-weight:600;text-align:left;padding:10px 12px;font-size:.82rem}
+table.praxis td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
+table.praxis td:first-child{font-family:var(--font-head);font-weight:600;color:var(--navy);white-space:nowrap;width:1%}
+table.praxis tr:nth-child(even) td{background:#FAFBFC}
+.faith{background:var(--navy-tint);border-radius:8px;padding:14px 18px;margin:8px 0 16px}
+.faith h4{margin-bottom:6px}
+.refs{font-size:.88rem;color:var(--muted)}
+.dfoot{display:flex;justify-content:space-between;gap:12px;padding:16px 28px 24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.dfoot button{font-size:.88rem;padding:9px 16px}
+
+/* Self-analysis */
+.steps{counter-reset:step}
+.step{margin-bottom:24px}
+.step h3{display:flex;align-items:center;gap:12px}
+.step h3::before{counter-increment:step;content:counter(step);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--white);font-size:.9rem;flex:none}
+.radio-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.opt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:10px 16px;background:var(--white);cursor:pointer}
+.opt input{accent-color:var(--navy)}
+.alert{display:none;border-left:4px solid #B7791F;background:#FFF8E6;padding:14px 18px;border-radius:0 8px 8px 0;margin-top:14px}
+.alert.show{display:block}
+.gaps{display:grid;gap:10px}
+.gap{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px 16px;transition:border-color .15s,background .15s}
+.gap.need{border-color:var(--teal);background:#F4FBFA}
+.gap.have{border-color:var(--navy);background:#F7F9FC}
+.gap .txt b{font-weight:600;display:block}
+.gap .txt small{color:var(--muted)}
+.tag{display:inline-block;font-size:.7rem;font-family:var(--font-head);font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--navy-tint);color:var(--navy);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--white)}
+.seg label{font-size:.82rem;padding:7px 12px;cursor:pointer;border-right:1px solid var(--line);white-space:nowrap}
+.seg label:last-child{border-right:none}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:checked+span{font-weight:600}
+.seg label:has(input:checked){background:var(--navy-tint);color:var(--navy)}
+.seg label.need:has(input:checked){background:var(--teal);color:var(--white)}
+.seg label:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:-3px}
+.results{display:none;margin-top:24px}
+.results.show{display:block}
+.rgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.rmain{grid-column:1/9}
+.rside{grid-column:9/13}
+.rlist{list-style:none;padding:0;margin:0}
+.rlist li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+.rlist li:last-child{border-bottom:none}
+.rlist .why{color:var(--muted);font-size:.88rem}
+.linkbtn{font:inherit;background:none;border:none;color:var(--navy);font-weight:600;text-decoration:underline;cursor:pointer;padding:0;white-space:nowrap}
+.stat{font-family:var(--font-head);font-weight:700;font-size:2.4rem;color:var(--navy);line-height:1}
+.note{background:var(--navy-tint);border-radius:8px;padding:14px 16px;font-size:.92rem}
+.cta-band{background:var(--navy);color:var(--white);border-radius:var(--radius);padding:28px;margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta-band h3{color:var(--white);margin:0 0 4px}
+.cta-band p{margin:0;opacity:.9}
+
+footer.site{border-top:1px solid var(--line);background:var(--white);padding:32px 0;font-size:.85rem;color:var(--muted)}
+footer.site details summary{cursor:pointer;font-family:var(--font-head);font-weight:600;color:var(--navy)}
+footer.site ul{padding-left:1.2em}
+
+@media (max-width:820px){
+  .hero .lead,.hero .side,.map-intro>div,.rmain,.rside{grid-column:1/-1}
+  .hero .side{border-left:none;padding-left:0}
+  .facts{grid-template-columns:1fr 1fr}
+  .qcols{grid-template-columns:1fr}
+  .gap{grid-template-columns:1fr}
+  header.site nav{display:none}
+  table.praxis td:first-child{white-space:normal}
+}
+@media print{
+  header.site,.hero,#map,.btns,.cta-band,footer.site,dialog{display:none!important}
+  body{background:#fff}
+  .card{border:none;padding:0}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/logo.png" alt="Acerpacer Consulting" width="90" height="48" style="display:block"></a>
+    <nav aria-label="On this page">
+      <a href="#map">The map</a>
+      <a href="#analysis">Self-analysis</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap grid">
+    <div class="lead">
+      <p class="eyebrow">Developmental relationships</p>
+      <h1>Who is developing you, and are they giving you what you actually need?</h1>
+      <p class="big">Most of us expect one helper to do everything. A good mentor is asked to coach, a manager is asked to sponsor, and a coach is asked to give answers. There are at least thirteen distinct developmental relationships, and each one closes a different gap.</p>
+      <div class="btns">
+        <a class="btn" href="#map">Explore the map</a>
+        <a class="btn cta" href="#analysis">Find the gaps in your network</a>
+      </div>
+    </div>
+    <div class="side">
+      <p>Click any relationship on the map to read what it is for, how it plays out for both parties, the questions it asks, and the research behind it.</p>
+      <p>The self-analysis at the end takes about three minutes. Nothing you select leaves your browser.</p>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="wrap">
+    <div class="card">
+      <div class="map-intro">
+        <div>
+          <h2>The developmental relationships map</h2>
+          <p>The map places each relationship on two questions. Across: does the helper draw the answer out of you, or provide it? Up and down: who sets the agenda, you or someone else (a curriculum, a profession, an organisation, a tradition)?</p>
+          <div class="legend">
+            <span><i class="sw"></i>A focused relationship</span>
+            <span><i class="sw region"></i>A container that carries several functions</span>
+            <span><i class="sw ring"></i>Work done outside the conversation</span>
+          </div>
+        </div>
+        <div>
+          <p>Sponsorship sits in the outer ring because most of it happens in rooms you are not in. Mentoring, line management and discipleship are drawn as regions because they span several modes at once.</p>
+          <p>Positions within a quadrant are approximate.</p>
+        </div>
+      </div>
+      <svg class="map" id="mapsvg" viewBox="0 0 760 648" role="group" aria-label="Map of thirteen developmental relationships by helper stance and agenda owner"></svg>
+      <p class="eyebrow" style="margin-top:20px">Or choose from the list</p>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</section>
+
+<section id="analysis">
+  <div class="wrap">
+    <div class="card">
+      <p class="eyebrow">Self-analysis</p>
+      <h2>Which developmental relationships do you need right now?</h2>
+      <p>Start from the gap, not the label. Work through the two steps below; your results update as you go.</p>
+
+      <div class="steps">
+        <div class="step">
+          <h3>Safety check</h3>
+          <p>Is distress (worry, low mood, exhaustion, grief) currently getting in the way of your sleep, work or relationships?</p>
+          <div class="radio-row" role="radiogroup" aria-label="Safety check">
+            <label class="opt"><input type="radio" name="safety" value="yes"> Yes</label>
+            <label class="opt"><input type="radio" name="safety" value="no"> No</label>
+          </div>
+          <div class="alert" id="safetyAlert" role="status">
+            <strong>Start with counselling.</strong> When distress is affecting daily functioning, a trained counsellor is the right first relationship; coaching and mentoring work better once that footing is steadier. Your organisation's employee assistance programme or your doctor can connect you. If you are in Singapore and in crisis, Samaritans of Singapore (SOS) runs a 24-hour hotline on 1767. You can still complete step 2 for the longer term.
+            <p style="margin:10px 0 0"><button class="linkbtn" data-open="counselling">Read about counselling</button></p>
+          </div>
+        </div>
+
+        <div class="step">
+          <h3>What is missing?</h3>
+          <p>For each gap, mark whether you <b>need this now</b>, <b>already have someone</b> for it, or it is <b>not a priority</b>.</p>
+          <div class="gaps" id="gaps"></div>
+        </div>
+      </div>
+
+      <div class="results" id="results" aria-live="polite">
+        <h3>Your developmental network</h3>
+        <div class="rgrid">
+          <div class="rmain">
+            <h4>Relationships to look for</h4>
+            <ul class="rlist" id="needList"></ul>
+            <h4 style="margin-top:20px">Already in place</h4>
+            <ul class="rlist" id="haveList"></ul>
+          </div>
+          <div class="rside">
+            <div class="stat" id="needCount">0</div>
+            <p class="eyebrow" style="margin-top:4px">gaps to close</p>
+            <div class="note" id="advice"></div>
+            <div class="btns">
+              <button class="btn" id="printBtn" type="button">Print or save as PDF</button>
+              <button class="btn" id="resetBtn" type="button">Start again</button>
+            </div>
+          </div>
+        </div>
+        <div class="cta-band">
+          <div>
+            <h3>Want help building your developmental network?</h3>
+            <p>Acerpacer designs coaching, mentoring, supervision and leadership programmes for individuals and organisations.</p>
+          </div>
+          <a class="btn cta" id="mailBtn" href="mailto:email@acerpacer.com?subject=Developmental%20relationships">Talk to Acerpacer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site" id="sources">
+  <div class="wrap">
+    <details>
+      <summary>Sources</summary>
+      <ul>
+        <li>Bandura, A. (1977). <i>Social learning theory</i>. Prentice Hall.</li>
+        <li>Barry, W. A., &amp; Connolly, W. J. (1982). <i>The practice of spiritual direction</i>. Seabury Press.</li>
+        <li>Benner, D. G. (2002). <i>Sacred companions: The gift of spiritual friendship and direction</i>. InterVarsity Press.</li>
+        <li>Bloom, B. S. (1984). The 2 sigma problem. <i>Educational Researcher, 13</i>(6), 4–16.</li>
+        <li>Clinton, J. R., &amp; Stanley, P. D. (1992). <i>Connecting: The mentoring relationships you need to succeed in life</i>. NavPress.</li>
+        <li>Collins, A., Brown, J. S., &amp; Newman, S. E. (1989). Cognitive apprenticeship. In L. B. Resnick (Ed.), <i>Knowing, learning, and instruction</i> (pp. 453–494). Erlbaum.</li>
+        <li>Hawkins, P., &amp; Shohet, R. (2012). <i>Supervision in the helping professions</i> (4th ed.). Open University Press.</li>
+        <li>Hewlett, S. A. (2013). <i>Forget a mentor, find a sponsor</i>. Harvard Business Review Press.</li>
+        <li>Higgins, M. C., &amp; Kram, K. E. (2001). Reconceptualizing mentoring at work: A developmental network perspective. <i>Academy of Management Review, 26</i>(2), 264–288.</li>
+        <li>Ibarra, H., Carter, N. M., &amp; Silva, C. (2010). Why men still get more promotions than women. <i>Harvard Business Review, 88</i>(9), 80–85.</li>
+        <li>Kram, K. E. (1985). <i>Mentoring at work</i>. Scott, Foresman.</li>
+        <li>Lave, J., &amp; Wenger, E. (1991). <i>Situated learning: Legitimate peripheral participation</i>. Cambridge University Press.</li>
+        <li>McCall, M. W., Jr., Lombardo, M. M., &amp; Morrison, A. M. (1988). <i>The lessons of experience</i>. Lexington Books.</li>
+        <li>Ogden, G. (2003). <i>Transforming discipleship</i>. InterVarsity Press.</li>
+        <li>Parker, P., Hall, D. T., &amp; Kram, K. E. (2008). Peer coaching. <i>Academy of Management Learning &amp; Education, 7</i>(4), 487–503.</li>
+        <li>Proctor, B. (1986). Supervision: A co-operative exercise in accountability. In M. Marken &amp; M. Payne (Eds.), <i>Enabling and ensuring</i> (pp. 21–34). National Youth Bureau.</li>
+        <li>Rogers, C. R. (1957). The necessary and sufficient conditions of therapeutic personality change. <i>Journal of Consulting Psychology, 21</i>(2), 95–103.</li>
+        <li>Salas, E., Tannenbaum, S. I., Kraiger, K., &amp; Smith-Jentsch, K. A. (2012). The science of training and development in organizations. <i>Psychological Science in the Public Interest, 13</i>(2), 74–101.</li>
+        <li>Schein, E. H. (2009). <i>Helping: How to offer, give, and receive help</i>. Berrett-Koehler.</li>
+        <li>Whitmore, J. (2017). <i>Coaching for performance</i> (5th ed.). Nicholas Brealey.</li>
+        <li>Willard, D. (2002). <i>Renovation of the heart</i>. NavPress.</li>
+        <li>Wood, D., Bruner, J. S., &amp; Ross, G. (1976). The role of tutoring in problem solving. <i>Journal of Child Psychology and Psychiatry, 17</i>(2), 89–100.</li>
+        <li>Scripture quotations from the World English Bible (public domain).</li>
+      </ul>
+    </details>
+    <p style="margin-top:16px">© 2026 Acerpacer Consulting Pte Ltd, Singapore. This page is a reflective tool, not a clinical assessment.</p>
+  </div>
+</footer>
+
+<dialog class="detail" id="detail" aria-labelledby="dTitle">
+  <div class="dhead">
+    <div>
+      <h2 id="dTitle"></h2>
+      <div class="roles" id="dRoles"></div>
+    </div>
+    <button class="dclose" id="dClose" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="dbody" id="dBody"></div>
+  <div class="dfoot">
+    <button class="btn" id="dPrev" type="button">← Previous</button>
+    <a class="btn cta" href="#analysis" id="dToAnalysis">Go to the self-analysis</a>
+    <button class="btn" id="dNext" type="button">Next →</button>
+  </div>
+</dialog>
+
+<script>
+const R = {
+  coaching:{
+    name:"Coaching", helper:"Coach", dev:"Coachee",
+    gap:"Clarity, self-directed action", stance:"Inquiry", agenda:"Coachee (sponsor in organisational contracts)", span:"Weeks to months",
+    def:"A developmental relationship in which the helper uses structured inquiry, reflection and feedback to help the person clarify goals they own and act on them. The coach brings expertise in process, and does not need expertise in the coachee's domain.",
+    ill:"A newly promoted deputy director feels she is still behaving like a senior analyst. Over six sessions her coach asks what she is spending her days on, what she avoids, and what her best leader would do. She decides to stop reviewing every paper herself and tracks what happens when she delegates two of them.",
+    apps:["Leadership transitions, where the person knows the domain but not the new role.","Behaviour change after 360 feedback.","Career and values decisions where the answer must belong to the person."],
+    qh:["What would make this conversation worth your time?","What have you already tried?","What is the cost of leaving this as it is?","What will you do before we next meet, and how will you know it worked?"],
+    qd:["Why do I keep avoiding this conversation?","Which of these two roles fits who I am becoming?"],
+    px:[["Agrees goals, confidentiality and, in organisational work, a three-way contract with the sponsor. Clarifies that coaching is not therapy or advice.","Names the outcome they want and how progress will be judged. Accepts ownership of the agenda."],
+        ["Listens, asks, reflects back, offers feedback on patterns observed in the session. Holds the process.","Brings live issues, thinks aloud, chooses the focus of each session."],
+        ["Stays out of the way; may send a short follow-up note on commitments.","Runs small experiments between sessions and gathers evidence."],
+        ["Asks what the experiments showed and what assumptions they tested.","Interprets results, revises the goal or the approach."],
+        ["Reviews progress against the contract; refers on if counselling or advice is needed.","Names what they will sustain alone and who will support them next."]],
+    refs:"Whitmore (2017); Schein (2009); Theeboom, Beersma & van Vianen (2014) and Jones, Woods & Guillaume (2016) for effectiveness evidence."
+  },
+  mentoring:{
+    name:"Mentoring", helper:"Mentor", dev:"Mentee", container:true,
+    gap:"Perspective, navigation, identity", stance:"Mixed (container)", agenda:"Shared, mentee-led", span:"Months to years",
+    def:"A longer-term relationship in which a more experienced person supports a less experienced one through a blend of career functions (sponsorship, exposure, protection, coaching, challenging assignments) and psychosocial functions (role modelling, acceptance, counselling, friendship). It is a container that can carry most other modes.",
+    ill:"A mid-career officer meets a retired permanent secretary every two months for three years. Some meetings are stories about how decisions were really made; some are questions about whether to take a posting overseas; once the mentor quietly mentions her name to a selection panel.",
+    apps:["Onboarding into a profession or organisation whose culture is unwritten.","Succession and high-potential programmes.","Supporting under-represented groups to read and navigate informal systems."],
+    qh:["What is the decision behind the decision here?","Who else needs to see your work?","What would you regret not trying at this stage of your career?"],
+    qd:["How did you handle your first failure at this level?","What do people at the top notice that I cannot yet see?"],
+    px:[["Agrees frequency, confidentiality and the limits of what they will offer. Discloses any conflict of interest.","Drives the agenda and the scheduling. States what kind of help is wanted."],
+        ["Shares experience and perspective, asks questions, models ways of thinking.","Brings real situations and asks for the mentor's reading of them."],
+        ["Opens doors when appropriate; offers stretch opportunities within their reach.","Tries what was discussed and observes the mentor's practice where possible."],
+        ["Reviews what the mentee learned and what the mentor learned in return.","Distils lessons into their own principles, not copies of the mentor's."],
+        ["Redefines the relationship as a peer friendship as the mentee matures.","Lets go of dependence; begins mentoring others."]],
+    refs:"Kram (1985); Higgins & Kram (2001); Ragins & Kram (2007); Allen et al. (2004) and Eby et al. (2008) for meta-analytic evidence; Clutterbuck (2004)."
+  },
+  sponsorship:{
+    name:"Sponsorship", helper:"Sponsor", dev:"Protégé",
+    gap:"Access, visibility, protection", stance:"Advocacy", agenda:"Sponsor, on the protégé's behalf", span:"An occasion to years",
+    def:"A developmental relationship in which a person with positional power uses it on the protégé's behalf by nominating, advocating, giving public credit and protecting, at some reputational risk to themselves. Most of the work happens where the protégé is absent, so sponsorship is an action rather than a conversation.",
+    ill:"In a talent review, a division head says of a quiet engineer: \"She fixed the outage nobody else could. Put her on the regional programme; I will vouch for her.\" The engineer learns of it a month later when she is asked to lead the workstream.",
+    apps:["Moving proven performers into roles they would not be considered for.","Correcting the pattern in which some groups are over-mentored and under-sponsored (Ibarra, Carter & Silva, 2010).","Building succession benches with named advocates."],
+    qh:["What do you want to be known for, and is your work showing it?","Which role would you take if it were offered tomorrow?","Are you ready for me to put my name next to yours?"],
+    qd:["What would make you comfortable recommending me?","Where is my reputation weaker than my work?"],
+    px:[["Decides to invest, often implicitly; makes the expectation of performance explicit.","Earns sponsorship through visible performance and loyalty; states ambitions plainly."],
+        ["Advocates in talent reviews and selection rooms; gives public credit; makes introductions.","Shows up well in the opportunities opened; keeps the sponsor informed."],
+        ["Protects from unfair blame; creates stretch assignments.","Delivers, so the sponsor's reputation is repaid; adds value to the sponsor's goals."],
+        ["Checks whether the advocacy is landing and whether the protégé is ready for the next step.","Asks for candid feedback on how they are perceived by decision-makers."],
+        ["Steps back once the protégé has independent standing.","Repays forward by sponsoring others."]],
+    refs:"Kram (1985); Ibarra, Carter & Silva (2010); Hewlett (2013)."
+  },
+  advising:{
+    name:"Advising", helper:"Adviser", dev:"Advisee",
+    gap:"Information, expert judgement", stance:"Provision", agenda:"Advisee", span:"A single episode to a short series",
+    def:"A developmental relationship in which the helper supplies expert knowledge, analysis or a recommendation on a defined question, while the decision and the action stay with the advisee. Schein calls this the expert or doctor mode of helping.",
+    ill:"A founder asks an HR adviser how to structure her first performance-review cycle. The adviser lays out three common designs, the legal requirements for her firm's size, and the one he would choose and why. She adapts it and runs it.",
+    apps:["Technical, legal or procedural decisions where expertise shortens the path.","Academic advising on course choices and research design.","Expert input inside a coaching or mentoring relationship, clearly signposted as advice."],
+    qh:["What exactly are you deciding, and by when?","What constraints must the answer respect?","Which of these options fits your risk appetite?"],
+    qd:["What do most firms do here?","What would you do in my position?","What am I missing?"],
+    px:[["Clarifies the question, scope and the limits of their expertise.","States the decision to be made and the information already held."],
+        ["Diagnoses, presents options with trade-offs, may recommend.","Tests the advice against their context; asks for reasoning, not just answers."],
+        ["Remains available for clarification; does not take over the decision.","Decides and implements; owns the outcome."],
+        ["Asks how the advice worked in practice, to calibrate future advice.","Notes what they now understand well enough not to ask again."],
+        ["Closes when the question is answered.","Builds their own expertise or returns with new questions."]],
+    refs:"Schein (1999; 2009); Bonaccio & Dalal (2006) on advice taking."
+  },
+  apprenticeship:{
+    name:"Apprenticeship", helper:"Master", dev:"Apprentice",
+    gap:"Tacit skill, practitioner identity", stance:"Provision by modelling, fading to inquiry", agenda:"The craft and the master", span:"Months to years",
+    def:"A developmental relationship in which a learner acquires a craft by doing real work alongside a master, moving from peripheral to full participation as the master's support is gradually withdrawn. Cognitive apprenticeship extends this to thinking skills by making the expert's reasoning visible through modelling, coaching, scaffolding, articulation, reflection and exploration.",
+    ill:"A junior facilitator co-runs a leadership retreat with a senior consultant. On day one she only observes and debriefs each evening; on day two she runs one module with the consultant in the room; by the fourth retreat she designs and leads it, and he joins only for the close.",
+    apps:["Crafts and trades, surgery, law, consulting, facilitation: any practice heavy in tacit knowledge.","Graduate trainee schemes built on real client work.","Passing on a firm's signature method to the next generation of practitioners."],
+    qh:["What did you notice in that moment, and what did you make of it?","Talk me through what you would do next.","Which part do you want to lead next time?"],
+    qd:["Why did you change the plan halfway?","How did you know the group was ready?"],
+    px:[["Defines the craft standard, the stages of responsibility and the criteria for moving up.","Commits to the time and the humility of starting at the edge of the work."],
+        ["Models the work and thinks aloud so reasoning is visible.","Observes closely, then performs bounded parts of the real task."],
+        ["Scaffolds, then fades support as competence grows.","Practises deliberately, taking on larger and riskier pieces."],
+        ["Asks the apprentice to articulate choices; corrects at the level of judgement, not just technique.","Compares own work with the standard and names the gap."],
+        ["Certifies or signs off; welcomes the apprentice as a fellow practitioner.","Takes full responsibility; begins to develop a personal style."]],
+    refs:"Lave & Wenger (1991); Collins, Brown & Newman (1989); Sennett (2008); Ericsson, Krampe & Tesch-Römer (1993); Fuller & Unwin (2004)."
+  },
+  training:{
+    name:"Training", helper:"Trainer", dev:"Trainee",
+    gap:"Codified knowledge and skill", stance:"Provision", agenda:"Organisation, curriculum", span:"Hours to days",
+    def:"A developmental relationship in which a trainer transfers a predefined body of knowledge or skill against set objectives, usually to groups, with mastery assessed against a common standard. The curriculum, not the learner, sets the agenda.",
+    ill:"Forty new supervisors attend a two-day programme on giving feedback. The trainer demonstrates a feedback model, learners practise in triads with observer checklists, and each completes a recorded role-play assessed against a rubric. Their managers receive a follow-up guide for the first month back at work.",
+    apps:["Compliance, safety and procedural knowledge that must be consistent across people.","Foundational skills at scale, such as onboarding or new-manager programmes.","The knowledge base that later coaching or mentoring builds on."],
+    qh:["What do you already know about this?","Show me how you would apply step three to your own case.","What will get in the way of using this back at work?"],
+    qd:["How does this apply in my context?","What does good look like at the end?"],
+    px:[["Sets learning objectives, standards and assessment; agrees transfer support with managers.","Understands the objectives and why they matter to the role."],
+        ["Activates prior knowledge, demonstrates, provides guided practice with feedback.","Engages in practice, asks questions, makes errors in a safe setting."],
+        ["Provides job aids and follow-up; checks the work environment supports use.","Applies the skill on the job soon after training."],
+        ["Evaluates reaction, learning, behaviour and results.","Reviews what transferred and what did not, ideally with their manager."],
+        ["Hands over to managers or coaches for sustained practice.","Moves from competence toward fluency through use."]],
+    refs:"Salas et al. (2012); Merrill (2002); Blume et al. (2010); Kirkpatrick & Kirkpatrick (2006)."
+  },
+  tutoring:{
+    name:"Tutoring", helper:"Tutor", dev:"Tutee",
+    gap:"Mastery of set content", stance:"Provision with diagnostic inquiry", agenda:"Curriculum", span:"Weeks to a term",
+    def:"A developmental relationship in which a tutor gives individualised instruction on a set curriculum, diagnosing the learner's errors and adjusting support until the content is mastered. Its signature move is scaffolding: doing only the parts the learner cannot yet do, and withdrawing as they can.",
+    ill:"A polytechnic student keeps failing the statistics module. Her tutor asks her to solve a problem aloud and notices she confuses the standard deviation with the standard error. They work three examples on that one distinction, and she passes the next quiz.",
+    apps:["Remediation and exam preparation.","Academic writing and research-methods support for adult learners.","One-to-one support alongside a group training programme."],
+    qh:["Walk me through how you got that answer.","Where did it start to feel unclear?","Try the next one and tell me what you are checking as you go."],
+    qd:["Why is my answer wrong when the method looks right?","Can you show me another example?"],
+    px:[["Agrees the content to be mastered and the measure of mastery.","Is honest about what they do not understand."],
+        ["Diagnoses misconceptions through the learner's working; explains and models.","Works problems aloud so errors are visible."],
+        ["Sets targeted practice.","Completes practice independently."],
+        ["Checks for understanding, not just correct answers.","Explains the concept back in their own words."],
+        ["Withdraws as independence grows.","Moves on to self-study or peer study."]],
+    refs:"Wood, Bruner & Ross (1976); Bloom (1984); Topping (2005)."
+  },
+  supervision:{
+    name:"Professional supervision", helper:"Supervisor", dev:"Supervisee",
+    gap:"Quality and safety of practice", stance:"Inquiry with normative review", agenda:"Profession and supervisee", span:"Ongoing, career-long",
+    def:"A developmental relationship in which a qualified practitioner regularly reviews another practitioner's live practice. It serves three functions: formative (learning), normative (standards, ethics and accountability) and restorative (support for the person who does demanding work).",
+    ill:"A coach brings a case to her supervisor in which a client keeps cancelling sessions. The supervisor asks what the coach feels before each session. The coach realises she has been avoiding confronting the client's sponsor, and the client may be mirroring that avoidance. They agree on a re-contracting conversation.",
+    apps:["Coaching supervision for internal and external coaches.","Clinical and casework supervision in the helping professions.","Reflective supervision for teachers, chaplains and pastors."],
+    qh:["What is happening in this case that you have not yet said aloud?","What does the client stir in you?","Where are the ethical edges?","What do you need to keep doing this work well?"],
+    qd:["Am I out of my depth with this client?","Is this still coaching, or should I refer?"],
+    px:[["Agrees frequency, the balance of the three functions, record keeping and when concerns must be escalated.","Commits to bringing real cases, including the ones that go badly."],
+        ["Explores the case, the relationship and the practitioner's own reactions.","Presents cases candidly; reflects on their own part in the dynamics."],
+        ["Holds the professional standard; may require action where safety or ethics are at stake.","Applies insights in practice; keeps notes for the next session."],
+        ["Reviews patterns across cases over time.","Notices recurring themes in their practice."],
+        ["Supports the supervisee toward greater self-supervision; changes supervisor periodically for fresh perspective.","Develops an internal supervisor; may train to supervise others."]],
+    refs:"Proctor (1986); Hawkins & Shohet (2012); Bernard & Goodyear (2019)."
+  },
+  counselling:{
+    name:"Counselling", helper:"Counsellor", dev:"Client",
+    gap:"Wellbeing, emotional functioning", stance:"Inquiry", agenda:"Client", span:"Weeks to months",
+    def:"A developmental relationship in which a trained counsellor uses a therapeutic relationship to help a client address emotional or psychological difficulty that impairs functioning or wellbeing. It is the boundary that coaching and mentoring should recognise and refer across, not cross.",
+    ill:"A manager in a coaching programme keeps returning to sleeplessness and dread before Monday meetings. His coach names that this sounds like more than a leadership question and helps him reach the employee assistance programme. Six counselling sessions later he returns to coaching with steadier footing.",
+    apps:["Employee assistance programmes and pastoral care.","Grief, burnout, anxiety and relationship difficulty.","Critical-incident support after traumatic events at work."],
+    qh:["What brings you here now?","How is this affecting your sleep, work and relationships?","When has it been a little easier, and what was different then?"],
+    qd:["Is what I am feeling normal?","How do I stop this from taking over?"],
+    px:[["Explains confidentiality and its limits, assesses risk, agrees goals and session structure.","Shares concerns and consents to the work."],
+        ["Offers empathy, unconditional positive regard and congruence; uses the chosen therapeutic approach.","Explores feelings and patterns at their own pace."],
+        ["May set gentle between-session tasks.","Practises new ways of coping or relating."],
+        ["Reviews progress and the working alliance.","Notices change in daily functioning."],
+        ["Plans ending carefully; arranges follow-up or referral.","Consolidates gains and identifies sources of ongoing support."]],
+    refs:"Rogers (1957); Wampold & Imel (2015)."
+  },
+  linemgmt:{
+    name:"Developmental line management", short:"Line management", helper:"Manager", dev:"Direct report", container:true,
+    gap:"Performance and growth in role", stance:"Mixed (container)", agenda:"Organisation, negotiated", span:"Tenure of the reporting line",
+    def:"A developmental relationship in which a manager with formal authority over the person develops them through work design, stretch assignments, feedback and appraisal. Because the same person both develops and evaluates, candour has to be managed against the developee's interest in looking competent.",
+    ill:"A team lead gives a high-performing analyst the budget submission she has always prepared herself. She sets a check-in at the halfway point, reviews the first draft line by line, and in the year-end review names the submission as evidence for promotion.",
+    apps:["Building capability through the job itself, which is where most leadership development happens.","Regular one-to-ones and performance and development conversations.","Creating a deliberately developmental team culture."],
+    qh:["What part of your job would you like to grow into next?","What support do you need from me on this assignment?","What would you do differently if you ran this again?"],
+    qd:["What would it take for me to be ready for the next grade?","Where is my work not yet at the standard you need?"],
+    px:[["Agrees performance expectations and a development plan, separating development talk from rating talk where possible.","Names aspirations and areas they want to grow in."],
+        ["Holds regular one-to-ones; gives specific, timely feedback on the task, not the person.","Asks for feedback and raises problems early."],
+        ["Designs stretch assignments; removes obstacles; delegates with appropriate authority.","Takes on the stretch; seeks help before failure becomes costly."],
+        ["Debriefs assignments; links experience to lessons.","Extracts lessons from experience, especially from setbacks."],
+        ["Supports moves out of the team when growth requires it.","Leaves the role better than they found it; hands over well."]],
+    refs:"McCall, Lombardo & Morrison (1988); DeRue & Wellman (2009); Kluger & DeNisi (1996); Kegan & Lahey (2016)."
+  },
+  peer:{
+    name:"Peer learning", helper:"Peer", dev:"Peer",
+    gap:"Perspective without hierarchy", stance:"Mutual inquiry", agenda:"Shared", span:"Months",
+    def:"A developmental relationship in which equals help each other through reciprocal questioning, shared cases and mutual accountability, with no hierarchy between them. It includes peer coaching, action learning sets and intervision groups.",
+    ill:"Five school leaders meet monthly in an action learning set. Each meeting, one presents a live problem; the others may only ask questions for twenty minutes before offering any view. The presenter leaves with one action and reports back on it at the next meeting.",
+    apps:["Leadership cohorts after a formal programme ends, to sustain transfer.","Communities of practice among OD practitioners or coaches.","Senior leaders who have few people above them to learn from."],
+    qh:["What have you assumed that might not be true?","What would you advise me if this were my problem?","What did you commit to last time, and what happened?"],
+    qd:["Has anyone faced this before?","Am I seeing this clearly?"],
+    hlabel:"Peer in the helping role", dlabel:"Peer bringing the issue",
+    px:[["Agrees ground rules: confidentiality, equal airtime, questions before advice.","Agrees to bring real, unresolved issues."],
+        ["Asks open questions; holds back from solving too early.","Presents the issue honestly, including their own part in it."],
+        ["Holds the other to account at the next meeting.","Takes the agreed action."],
+        ["Shares what they learned from the other's case for their own practice.","Reports what happened and what it taught them."],
+        ["Roles swap every meeting; the set closes or renews after an agreed period.","Takes on the helping role for others."]],
+    refs:"Revans (1982); Parker, Hall & Kram (2008); Topping (2005)."
+  },
+  discipleship:{
+    name:"Discipleship", helper:"Discipler", dev:"Disciple", container:true, faith:true,
+    gap:"Formation of character and faith", stance:"Mixed (container)", agenda:"Tradition, then shared", span:"Years",
+    def:"A developmental relationship directed at the formation of character and faith within a shared tradition, where the tradition sets much of the agenda. An older believer walks with a younger one in teaching, example, shared life and mission, with the aim that the disciple will in turn disciple others. It is a container that carries instruction, modelling, mentoring, accountability and sending.",
+    ill:"A church elder meets weekly with two young working adults over a year. They read a Gospel together, pray, talk through decisions at work and at home, and serve together at a community meal. In the second year each of the two begins meeting with someone newer to faith.",
+    apps:["Formation of new believers and young adults.","Leadership development within churches and faith-based organisations.","Integrating faith with work, family and public life."],
+    qh:["What is the text asking of you this week?","Where did you see grace, and where did you resist it?","Who are you investing in?"],
+    qd:["How do I live this out at work?","What do I do when prayer feels empty?"],
+    px:[["Invites, sets a rhythm and a shared commitment to Scripture, prayer and honesty.","Accepts the invitation and the accountability that comes with it."],
+        ["Teaches, models and shares life, including failures.","Learns, imitates what is good and asks openly."],
+        ["Serves alongside the disciple in mission.","Practises spiritual disciplines and obedience in daily life."],
+        ["Asks about the state of the heart, not only behaviour.","Confesses, examines and gives thanks."],
+        ["Releases and sends the disciple to disciple others.","Multiplies by investing in someone else."]],
+    faithHtml:"<p>In the Christian tradition, discipleship is the apprenticeship of a whole life to Jesus. In the Gospel pattern Jesus chose the Twelve first \"that they might be with him\" and only then sent them out (Mark 3:14, WEB). Being with comes before doing for.</p><ul><li><b>With-ness.</b> Shared life: meals, travel, service, not only scheduled meetings.</li><li><b>Teaching to obey.</b> The commission is to teach disciples to observe what Jesus commanded, not only to know it (Matthew 28:19–20).</li><li><b>Imitation.</b> \"Be imitators of me, even as I also am of Christ\" (1 Corinthians 11:1, WEB).</li><li><b>Mission.</b> Disciples learn by being sent, then debriefed (Luke 10:1–20).</li><li><b>Multiplication.</b> Paul, Timothy, faithful people, others also (2 Timothy 2:2).</li></ul><p><b>Guard against</b> control and spiritual abuse, dependency on one person, legalism, and activism without inner transformation.</p>",
+    refs:"Coleman (1963); Ogden (2003); Willard (2002); Bonhoeffer (1954); Clinton & Stanley (1992)."
+  },
+  direction:{
+    name:"Spiritual direction", helper:"Director", dev:"Directee", faith:true,
+    gap:"Attentiveness to God, discernment", stance:"Contemplative inquiry", agenda:"Directee and, in faith terms, God", span:"Months to years",
+    def:"A developmental relationship in which a director helps a directee notice and respond to God's presence and movement in their life, through contemplative listening and discernment. The director is a companion, not an authority: in the classic understanding, the true director is the Holy Spirit, and the agenda is set by the directee's experience of God.",
+    ill:"A senior executive meets a director monthly. He describes a restlessness he cannot name. The director asks where in the past month he felt most alive and where most drained. Over several sessions he recognises a pattern of consolation when teaching younger staff, and begins to discern a call toward that work.",
+    apps:["Discernment of vocation and major life decisions.","Deepening prayer and spiritual life beyond activity and service.","Sustaining leaders, pastors and caregivers through dryness and transition."],
+    qh:["Where did you notice God this month?","What happened in you when you prayed with that passage?","What are you being drawn toward, and what are you resisting?"],
+    qd:["Is this desire from God or from my ambition?","Why does prayer feel so dry right now?"],
+    px:[["Agrees frequency, confidentiality and the focus on relationship with God rather than problem solving.","Comes with openness to God, not an agenda for fixing."],
+        ["Listens contemplatively, notices movements of consolation and desolation, asks gentle questions.","Shares prayer experience and life events honestly."],
+        ["Prays for the directee between sessions.","Keeps a rhythm of prayer, such as the daily Examen."],
+        ["Helps the directee discern patterns over time.","Reviews where God has been leading."],
+        ["Accompanies for as long as fruitful; supports changes of season.","Grows in attentiveness and discernment of their own."]],
+    faithHtml:"<p>Spiritual direction helps a person attend to God, who is already at work in them. The director does not teach a curriculum or solve problems, but helps the directee notice, name and respond.</p><p><b>Lineage.</b> The desert fathers and mothers; the Benedictine tradition of listening; Ignatius of Loyola's discernment of spirits; the Puritan \"physicians of the soul\"; and its recent recovery across Protestant churches.</p><p><b>Practices.</b> The daily Examen, lectio divina, and discernment of consolation and desolation.</p><p><b>Exemplars.</b> Eli helps the boy Samuel recognise that the voice calling him is God's, then steps back (1 Samuel 3:1–10). On the Emmaus road the risen Jesus walks alongside and asks before he is recognised (Luke 24:13–35).</p><p><b>How it differs from discipleship.</b> Discipleship forms by teaching, example and mission along a set path; direction accompanies one person's particular experience of God.</p>",
+    refs:"Barry & Connolly (1982); Benner (2002); Ignatius of Loyola, Spiritual Exercises."
+  }
+};
+const ORDER = ["coaching","mentoring","sponsorship","advising","apprenticeship","training","tutoring","supervision","counselling","linemgmt","peer","discipleship","direction"];
+const PHASES = ["Contract","Encounter","Act","Reflect","Transition"];
+
+const GAPS = [
+  {id:"advising", t:"Information on a defined question", s:"I have a specific decision and need expert input."},
+  {id:"training", t:"Codified knowledge or skill", s:"There is a known method or body of knowledge I have not learned yet."},
+  {id:"tutoring", t:"Mastery of set content", s:"I am stuck on material I am expected to know."},
+  {id:"apprenticeship", t:"Tacit craft skill", s:"I need to learn a practice by doing it alongside someone who is good at it."},
+  {id:"coaching", t:"Clarity on my own goals and next steps", s:"I know the domain, but I am not clear what I want or how to move."},
+  {id:"mentoring", t:"Perspective from someone further along the path", s:"I want to learn from someone who has walked the road I am on."},
+  {id:"sponsorship", t:"Access and visibility with decision-makers", s:"My work is good, but the people who decide do not know it."},
+  {id:"supervision", t:"Quality and safety of my ongoing practice", s:"I work with people professionally and need my practice reviewed."},
+  {id:"linemgmt", t:"Growth through my current job", s:"I need stretch, feedback and support from the person I report to."},
+  {id:"peer", t:"Perspective and accountability among equals", s:"I need people at my level to think with and answer to."},
+  {id:"discipleship", t:"Formation of faith and character", s:"I want to grow as a follower of Jesus with someone further along.", faith:true},
+  {id:"direction", t:"Attentiveness to God and discernment", s:"I want help noticing where God is at work and what I am being called to.", faith:true}
+];
+
+/* ---------- Map ---------- */
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("mapsvg");
+function el(tag, attrs, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); (parent||svg).appendChild(e); return e; }
+function txt(x,y,s,cls,parent,anchor){ const t=el("text",{x,y,class:cls,"text-anchor":anchor||"start"},parent); t.textContent=s; return t; }
+function nodeGroup(id){ const g=el("g",{class:"node",tabindex:"0",role:"button","aria-label":"Open "+R[id].name}); g.dataset.id=id; return g; }
+
+const defs = el("defs",{});
+const m = el("marker",{id:"ar",viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"6",markerHeight:"6",orient:"auto-start-reverse"},defs);
+el("path",{d:"M0 0L10 5L0 10z",fill:"#9AA5B4"},m);
+
+el("path",{d:"M12 12H748V636H12Z M84 92V560H676V92Z","fill-rule":"evenodd",fill:"#E6E9EE",stroke:"#D5DBE3"});
+txt(32,44,"OUTSIDE THE CONVERSATION: ADVOCACY","ringl");
+txt(32,604,"Advocacy also runs through mentoring, line management and apprenticeship.","ringn");
+el("rect",{x:84,y:92,width:592,height:468,fill:"#FFFFFF"});
+el("line",{x1:88,y1:326,x2:672,y2:326,class:"axis","marker-start":"url(#ar)","marker-end":"url(#ar)"});
+el("line",{x1:380,y1:96,x2:380,y2:556,class:"axis","marker-start":"url(#ar)","marker-end":"url(#ar)"});
+txt(96,314,"INQUIRY: DRAW OUT","axl");
+txt(664,314,"PROVISION: TELL OR SHOW","axl",null,"end");
+txt(390,116,"AGENDA SET EXTERNALLY","axl");
+txt(390,548,"AGENDA OWNED BY YOU","axl");
+
+// sponsorship pill in ring
+{ const g=nodeGroup("sponsorship"); el("rect",{x:520,y:24,width:208,height:36,rx:18,class:"pill"},g); txt(624,48,"Sponsorship","rlbl",g,"middle"); }
+// regions
+function region(id,cx,cy,rx,ry,lx,label){ const g=nodeGroup(id); el("ellipse",{cx,cy,rx,ry,class:"region"},g); txt(lx,cy+5,label,"rlbl",g,"middle"); }
+region("linemgmt",440,186,112,38,452,"Line management");
+region("discipleship",318,272,104,34,306,"Discipleship");
+region("mentoring",380,436,124,46,446,"Mentoring");
+// points
+function point(id,x,y,label,side){ const g=nodeGroup(id); el("circle",{cx:x,cy:y,r:6,class:"dot"},g); const right=side!=="left"; txt(right?x+14:x-14,y+5,label,"lbl",g,right?"start":"end"); el("rect",{x:right?x-10:x-200,y:y-16,width:210,height:32,fill:"transparent"},g); }
+point("supervision",104,150,"Professional supervision");
+point("direction",104,222,"Spiritual direction");
+point("training",652,150,"Training","left");
+point("tutoring",652,214,"Tutoring","left");
+point("apprenticeship",652,282,"Apprenticeship","left");
+point("peer",104,374,"Peer learning");
+point("coaching",104,440,"Coaching");
+point("counselling",104,510,"Counselling");
+point("advising",652,456,"Advising","left");
+
+svg.querySelectorAll(".node").forEach(g=>{
+  g.addEventListener("click",()=>openDetail(g.dataset.id));
+  g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openDetail(g.dataset.id);} });
+});
+
+const chips = document.getElementById("chips");
+ORDER.forEach(id=>{ const b=document.createElement("button"); b.className="chip"; b.type="button"; b.innerHTML=R[id].name+(R[id].faith?'<small>faith</small>':''); b.addEventListener("click",()=>openDetail(id)); chips.appendChild(b); });
+
+/* ---------- Detail dialog ---------- */
+const dlg = document.getElementById("detail");
+let current = null;
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function openDetail(id){
+  const r = R[id]; current = id;
+  document.getElementById("dTitle").textContent = r.name;
+  document.getElementById("dRoles").textContent = r.helper + " and " + r.dev.toLowerCase() + (r.container ? " · a container relationship" : "") + (r.faith ? " · faith edition" : "");
+  const hl = r.hlabel || r.helper, dl = r.dlabel || r.dev;
+  let h = `<div class="facts">
+    <div class="fact"><b>Gap it closes</b><span>${esc(r.gap)}</span></div>
+    <div class="fact"><b>Helper stance</b><span>${esc(r.stance)}</span></div>
+    <div class="fact"><b>Agenda owner</b><span>${esc(r.agenda)}</span></div>
+    <div class="fact"><b>Typical span</b><span>${esc(r.span)}</span></div></div>
+    <h3>Definition</h3><p>${esc(r.def)}</p>
+    <h3>Illustration</h3><p class="ill">${esc(r.ill)}</p>
+    <h3>Where it applies</h3><ul>${r.apps.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>
+    <h3>Questions it asks</h3><div class="qcols">
+      <div class="qbox"><h4>The ${esc(hl.toLowerCase())} asks</h4><ul>${r.qh.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>
+      <div class="qbox"><h4>The ${esc(dl.toLowerCase())} brings</h4><ul>${r.qd.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div></div>
+    <h3>Praxis for both parties</h3>
+    <table class="praxis"><thead><tr><th>Phase</th><th>${esc(hl)}</th><th>${esc(dl)}</th></tr></thead><tbody>
+    ${r.px.map((row,i)=>`<tr><td>${PHASES[i]}</td><td>${esc(row[0])}</td><td>${esc(row[1])}</td></tr>`).join("")}</tbody></table>`;
+  if (r.faithHtml) h += `<div class="faith"><h4>In the faith tradition</h4>${r.faithHtml}</div>`;
+  h += `<h3>Key references</h3><p class="refs">${esc(r.refs)}</p>`;
+  document.getElementById("dBody").innerHTML = h;
+  document.getElementById("dBody").scrollTop = 0;
+  if (!dlg.open) dlg.showModal();
+  svg.querySelector(`.node[data-id="${id}"]`)?.classList.add("done");
+}
+function step(d){ const i = ORDER.indexOf(current); openDetail(ORDER[(i + d + ORDER.length) % ORDER.length]); }
+document.getElementById("dClose").addEventListener("click",()=>dlg.close());
+document.getElementById("dPrev").addEventListener("click",()=>step(-1));
+document.getElementById("dNext").addEventListener("click",()=>step(1));
+document.getElementById("dToAnalysis").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openDetail(b.dataset.open)));
+
+/* ---------- Self-analysis ---------- */
+const gapsBox = document.getElementById("gaps");
+GAPS.forEach((g,i)=>{
+  const row = document.createElement("div"); row.className="gap"; row.id="gap-"+g.id;
+  row.innerHTML = `<div class="txt"><b>${esc(g.t)}${g.faith?'<span class="tag">Faith</span>':''}</b><small>${esc(g.s)}</small></div>
+   <div class="seg" role="radiogroup" aria-label="${esc(g.t)}">
+     <label class="need"><input type="radio" name="g${i}" value="need"><span>Need this now</span></label>
+     <label><input type="radio" name="g${i}" value="have"><span>Already have someone</span></label>
+     <label><input type="radio" name="g${i}" value="no"><span>Not a priority</span></label>
+   </div>`;
+  gapsBox.appendChild(row);
+});
+document.querySelectorAll('input[name="safety"]').forEach(r=>r.addEventListener("change",update));
+gapsBox.addEventListener("change",update);
+
+function update(){
+  const safety = document.querySelector('input[name="safety"]:checked')?.value;
+  document.getElementById("safetyAlert").classList.toggle("show", safety==="yes");
+  const need=[], have=[]; let answered=0;
+  GAPS.forEach((g,i)=>{
+    const v = document.querySelector(`input[name="g${i}"]:checked`)?.value;
+    const row = document.getElementById("gap-"+g.id);
+    row.classList.toggle("need", v==="need"); row.classList.toggle("have", v==="have");
+    if (v) answered++;
+    if (v==="need") need.push(g); if (v==="have") have.push(g);
+  });
+  if (safety==="yes") need.unshift({id:"counselling", t:"Distress is affecting daily functioning", first:true});
+  const res = document.getElementById("results");
+  res.classList.toggle("show", answered>0 || safety==="yes");
+  const li = g => `<li><div><b>${esc(R[g.id].name)}</b>${g.first?' <span class="tag">First</span>':''}<div class="why">${esc(g.t)}</div></div><button class="linkbtn" type="button" data-open="${g.id}">Read more</button></li>`;
+  document.getElementById("needList").innerHTML = need.length ? need.map(li).join("") : '<li class="why">None marked yet.</li>';
+  document.getElementById("haveList").innerHTML = have.length ? have.map(li).join("") : '<li class="why">None marked yet.</li>';
+  document.querySelectorAll("#results [data-open]").forEach(b=>b.addEventListener("click",()=>openDetail(b.dataset.open)));
+  const n = need.length; document.getElementById("needCount").textContent = n;
+  document.getElementById("advice").innerHTML = advice(need, have, safety);
+  const body = "My developmental relationships self-analysis:%0D%0A%0D%0ANeed now: " + encodeURIComponent(need.map(g=>R[g.id].name).join(", ")||"none") + "%0D%0AAlready have: " + encodeURIComponent(have.map(g=>R[g.id].name).join(", ")||"none");
+  document.getElementById("mailBtn").href = "mailto:email@acerpacer.com?subject=" + encodeURIComponent("Developmental relationships self-analysis") + "&body=" + body;
+}
+function advice(need, have, safety){
+  const ids = need.map(g=>g.id), n = ids.length;
+  const p = [];
+  if (safety==="yes") p.push("Begin with counselling. The other relationships will do more for you once that support is in place.");
+  if (n===0 && safety!=="yes") return "Mark at least one gap as <b>Need this now</b> to see your recommendations.";
+  if (n>=4) p.push("You have several gaps at once. Rather than finding a different person for each, look for one container relationship (a mentor, a developmental manager or, in faith terms, a discipler) who can hold several, and add a specialist only where the gap is technical or professional.");
+  if (ids.includes("sponsorship") && have.some(g=>g.id==="mentoring")) p.push("You have mentoring but lack sponsorship. Ask your mentor directly whether they can advocate for you, or who could.");
+  if (ids.includes("coaching") && ids.includes("advising")) p.push("Coaching and advising pull in opposite directions. Agree with your helper which hat they are wearing in each conversation.");
+  if (ids.includes("supervision")) p.push("If you coach, counsel or care for others professionally, supervision is part of practising safely, not an optional extra.");
+  if (have.length>=6) p.push("Your network is already broad. The next gain may come from deepening one relationship rather than adding another.");
+  if (!p.length) p.push("Start with the first relationship on your list. One well-chosen relationship usually does more than several loose ones.");
+  return p.map(x=>`<p style="margin:0 0 .6em">${x}</p>`).join("");
+}
+document.getElementById("printBtn").addEventListener("click",()=>window.print());
+document.getElementById("resetBtn").addEventListener("click",()=>{ document.querySelectorAll('#analysis input').forEach(i=>i.checked=false); update(); document.getElementById("analysis").scrollIntoView(); });
+</script>
+</body>
+</html>
